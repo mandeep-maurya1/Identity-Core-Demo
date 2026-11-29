@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+@{
+    @if (TempData["Message"] != null)
+    {
+        <script>
+            Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["Message"])),
+                confirmButtonColor: '#4f46e5'
+            });
+        </script>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Error!',
+                text: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["Error"])),
+                confirmButtonColor: '#dc3545'
+            });
+        </script>
+    }
+}
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>

@@ -1,0 +1,214 @@
+﻿@using IdentityCoreDemo.ViewModel
+
+@model LoginViewModel
+
+@if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center shadow-sm border-0 border-start border-success border-5 rounded-3" role="alert">
+            <i class="bi bi-check-circle-fill fs-4 me-3"></i>
+            <div>
+                <strong class="d-block">Success!</strong>
+                @TempData["Message"]
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+   @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center shadow-sm border-0 border-start border-danger border-5 rounded-3" role="alert">
+            <i class="bi bi-exclamation-triangle-fill fs-4 me-3"></i>
+            <div>
+                <strong class="d-block">Error!</strong>
+                @TempData["Error"]
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+
+
+<div class="container py-5">
+
+    <div asp-validation-summary="ModelOnly"
+         class="d-none"
+         id="validationSummary">
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+                <!-- Header -->
+                <div class="text-center text-white p-4"
+                     style="background: linear-gradient(135deg, #4f46e5, #7c3aed);">
+
+                    <h2 class="fw-bold mb-1">
+                        <i class="bi bi-emoji-smile me-2"></i>
+                        Login Here
+                    </h2>
+
+                    <p class="mb-0 opacity-75">
+                        Login to get started with us
+                    </p>
+                </div>
+
+                <!-- Form Body -->
+                <div class="card-body p-4 p-md-5">
+
+                    <form method="post">
+
+                        <!-- Email -->
+                        <div class="mb-4">
+
+                            <label asp-for="Email"
+                                   class="form-label fw-semibold">
+                                Email Address
+                            </label>
+
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-envelope text-primary"></i>
+                                </span>
+
+                                <input asp-for="Email"
+                                       class="form-control"
+                                       placeholder="example@gmail.com" />
+                            </div>
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger small"></span>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-4">
+
+                            <label asp-for="Password"
+                                   class="form-label fw-semibold">
+                                Password
+                            </label>
+
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-lock text-primary"></i>
+                                </span>
+
+                                <input asp-for="Password"
+                                       class="form-control"
+                                       placeholder="Enter your password" />
+                            </div>
+
+                            <span asp-validation-for="Password"
+                                  class="text-danger small"></span>
+                        </div>
+
+                        <!-- Remember Me -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input asp-for="RememberMe"
+                                       class="form-check-input" />
+
+                                <label asp-for="RememberMe"
+                                       class="form-check-label">
+                                    Remember Me
+                                </label>
+                                <a asp-action="ForgotPassword" class="float-end form-text">Forgot Password</a>
+    
+                            </div>
+
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="d-grid mt-4">
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg rounded-3 fw-semibold">
+
+                                Login
+                                <i class="bi bi-arrow-right ms-2"></i>
+
+                            </button>
+                        </div>
+
+                        <!-- Register -->
+                        <div class="text-center mt-4">
+
+                            <span class="text-muted">
+                                Haven't an account?
+                            </span>
+
+                            <a asp-controller="Account"
+                               asp-action="Register"
+                               class="text-primary fw-semibold text-decoration-none">
+                                Register
+                            </a>
+
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <p class="text-center text-muted small mt-4">
+                <i class="bi bi-shield-check text-success"></i>
+                Your information is safe and secure.
+            </p>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const summary = document.getElementById("validationSummary");
+
+            if (!summary) return;
+
+            const errors = Array.from(summary.querySelectorAll("li"))
+                .map(li => li.innerText.trim())
+                .filter(message => message !== "");
+
+            if (errors.length > 0) {
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Login Failed!',
+                    text: errors.join('\n'),
+                    confirmButtonText: 'Try Again',
+                    confirmButtonColor: '#dc3545'
+                });
+            }
+        });
+    </script>
+}
+
+
+<!-- <script>
+    global Swal 
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const summary = document.getElementById("validationSummary");
+
+        if (!summary) return;
+
+        const errors = Array.from(summary.querySelectorAll("li"))
+            .map(li => li.innerText.trim())
+            .filter(message => message !== "");
+
+        if (errors.length > 0) {
+
+            Swal.fire({
+                icon: 'error',
+                title: 'Validation Error!',
+                text: errors.join('\n'),
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#dc3545'
+            });
+        }
+    });
+</script> */ -->

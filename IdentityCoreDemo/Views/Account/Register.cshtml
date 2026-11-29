@@ -1,0 +1,191 @@
+﻿@using IdentityCoreDemo.ViewModel
+
+@model RegisterViewModel
+
+
+<div class="container py-5">
+    <div asp-validation-summary="ModelOnly" class="d-none" id="validationSummary"></div>
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+                <!-- Header -->
+                <div class="text-center text-white p-4"
+                     style="background: linear-gradient(135deg, #4f46e5, #7c3aed);">
+
+                    <div class="mb-3">
+                        <i class="bi bi-person-plus-fill fs-1"></i>
+                    </div>
+
+                    <h2 class="fw-bold mb-1">Create Account</h2>
+                    <p class="mb-0 opacity-75">
+                        Register to get started with us
+                    </p>
+                </div>
+
+                <!-- Form Body -->
+                <div class="card-body p-4 p-md-5">
+
+                    <form method="post">
+
+                        <div class="mb-4">
+                            <label asp-for="Name"
+                                   class="form-label fw-semibold">
+                                Full Name
+                            </label>
+
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-person text-primary"></i>
+                                </span>
+
+                                <input asp-for="Name"
+                                       class="form-control"
+                                       placeholder="Enter your full name" />
+                            </div>
+
+                            <span asp-validation-for="Name"
+                                  class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="DateOfBirth" class="form-lable fw-semibold">Date Of Birth</label>
+                        
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">
+                                <i class="bi bi-calendar-date text-primary"></i>
+                            </span>
+                            <input type="date" asp-for="DateOfBirth" class="form-control" placeholder="Select Your DOB" />
+                        </div>
+                        <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="Email"
+                                   class="form-label fw-semibold">
+                                Email Address
+                            </label>
+
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-envelope text-primary"></i>
+                                </span>
+
+                                <input asp-for="Email"
+                                       class="form-control"
+                                       placeholder="example@gmail.com" />
+                            </div>
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold" asp-for="Phone">Phone Number</label>
+                        
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">
+                                <i class="bi bi-telephone text-primary"></i>
+                            </span>
+                            <input type="tel" asp-for="Phone" class="form-control" placeholder="Enter Phone Number" />
+                        </div>
+                        <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Password"
+                                   class="form-label fw-semibold">
+                                Password
+                            </label>
+
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-lock text-primary"></i>
+                                </span>
+
+                                <input asp-for="Password"
+                                       class="form-control"
+                                       placeholder="Create a password" />
+                            </div>
+
+                            <span asp-validation-for="Password"
+                                  class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="ConfirmPassword"
+                                   class="form-label fw-semibold">
+                                Confirm Password
+                            </label>
+
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-shield-lock text-primary"></i>
+                                </span>
+
+                                <input asp-for="ConfirmPassword"
+                                       class="form-control"
+                                       placeholder="Confirm your password" />
+                            </div>
+
+                            <span asp-validation-for="ConfirmPassword"
+                                  class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg rounded-3 fw-semibold">
+                                Create Account
+                                <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <span class="text-muted">
+                                Already have an account?
+                            </span>
+                            <a asp-controller="Account"
+                               asp-action="Login"
+                               class="text-primary fw-semibold text-decoration-none">
+                                Login
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <p class="text-center text-muted small mt-4">
+                <i class="bi bi-shield-check text-success"></i>
+                Your information is safe and secure.
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    /* global Swal */
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const summary = document.getElementById("validationSummary");
+
+        if (!summary) return;
+
+        const errors = Array.from(summary.querySelectorAll("li"))
+            .map(li => li.innerText.trim())
+            .filter(message => message !== ""); 
+
+        if (errors.length > 0) {
+
+            Swal.fire({
+                icon: 'error',
+                title: 'Validation Error!',
+                text: errors.join('\n'),
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#dc3545'
+            });
+        }
+    });
+</script>
