@@ -38,6 +38,9 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+// Authentication middleware
+app.UseAuthentication();
+
 app.UseAuthorization();
 
 app.MapStaticAssets();

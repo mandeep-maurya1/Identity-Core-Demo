@@ -94,6 +94,7 @@ namespace IdentityCoreDemo.Controllers
             return View(model);
         }
 
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
             if (_signInManager.IsSignedIn(User))
@@ -130,9 +131,11 @@ namespace IdentityCoreDemo.Controllers
             }
 
             var user = await _userManager.FindByEmailAsync(model.Email);
+            _logger.LogInformation("User mila: {Found}", user != null);
 
-            // Sirf tab email bhejo jab user ho aur email confirmed ho
-            if (user != null && await _userManager.IsEmailConfirmedAsync(user))
+
+            // Sirf tab email bhejo jab user ho aur email confirmed ho  --- && await _userManager.IsEmailConfirmedAsync(user)
+            if (user != null)
             {
                 var isSent = await SendForgotPasswordEmailAsync(user);
                 if (!isSent)
@@ -143,12 +146,9 @@ namespace IdentityCoreDemo.Controllers
                 }
             }
 
-            // User mila ho ya na mila ho, response SAME rahega (security)
-            return RedirectToAction(nameof(ForgotPasswordConfirm));
+            return RedirectToAction(nameof(ForgotPasswordConfirmation));
         }
 
-        [AllowAnonymous]
-        public IActionResult ForgotPasswordConfirm() => View();
 
         private async Task<bool> SendForgotPasswordEmailAsync(Users user)
         {
@@ -180,6 +180,10 @@ namespace IdentityCoreDemo.Controllers
                 return false;
             }
         }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult ForgotPasswordConfirmation() => View();
 
         private static string BuildResetEmailBody(string safeLink) => $@"
         <div style='font-family:Arial,sans-serif;max-width:480px;margin:auto;
