@@ -94,7 +94,6 @@ namespace IdentityCoreDemo.Controllers
             return View(model);
         }
 
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
             if (_signInManager.IsSignedIn(User))
@@ -181,9 +180,45 @@ namespace IdentityCoreDemo.Controllers
             }
         }
 
+
         [HttpGet]
         [AllowAnonymous]
         public IActionResult ForgotPasswordConfirmation() => View();
+
+        public IActionResult ResetPassword(string Email, string Token)
+        {
+            if(Email == null || Token == null)
+            {
+                return BadRequest();
+            }
+            ResetPasswordViewModel model = new ResetPasswordViewModel { Email = Email, Token = Token, };
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                
+
+                var user = await _userManager.FindByEmailAsync(model.Email);
+                if (user != null)
+                {
+                    var res = await _userManager.ResetPasswordAsync(user, model.Token, model.Password);
+                    if (res.Succeeded)
+                    {
+                        TempData["Message"] = "Your Password Has Been Changed Seccessfuly..";
+                        return RedirectToAction("Login");
+                    }
+                    foreach (var x in res.Errors)
+                    {
+                        ModelState.AddModelError("", x.Description);
+                    }
+                }
+            }
+            return View(model);
+        }
 
         private static string BuildResetEmailBody(string safeLink) => $@"
         <div style='font-family:Arial,sans-serif;max-width:480px;margin:auto;

@@ -1,38 +1,59 @@
-﻿using System.Net;
+﻿
+using System.Net;
 using System.Net.Mail;
+
 namespace IdentityCoreDemo.Services
 {
-    public class EmailService:IEmailService
+    public class EmailService : IEmailService
     {
-        public async Task<bool> SendMailAsync(string email, string subject, string message)
+        private readonly IConfiguration _configuration;
+
+        public EmailService(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
+        public async Task<bool> SendMailAsync(
+            string email,
+            string subject,
+            string message)
         {
             try
             {
-                MailMessage mailMessage = new MailMessage();
-                SmtpClient smtpClient = new SmtpClient();
+                string senderEmail =
+                    _configuration["EmailSettings:Email"]
+                    ?? throw new InvalidOperationException("Sender email not configured.");
 
-                mailMessage.From = new MailAddress("mauryamandeep41@gmail.com");
-                mailMessage.Subject = subject;
+                string password =
+                    _configuration["EmailSettings:AppPassword"]
+                    ?? throw new InvalidOperationException("App password not configured.");
+
+                using MailMessage mailMessage = new MailMessage();
+
+                mailMessage.From = new MailAddress(senderEmail);
                 mailMessage.To.Add(email);
+                mailMessage.Subject = subject;
                 mailMessage.Body = message;
                 mailMessage.IsBodyHtml = true;
 
-                smtpClient.Port = 587;
-                smtpClient.Host = "smtp.gmail.com";
+                using SmtpClient smtpClient = new SmtpClient("smtp.gmail.com", 587);
+
                 smtpClient.EnableSsl = true;
                 smtpClient.UseDefaultCredentials = false;
-                smtpClient.Credentials = new NetworkCredential("mauryamandeep41@gmail.com", "ktgw oggr rgap armx");
-                smtpClient.DeliveryMethod = SmtpDeliveryMethod.Network;
-                smtpClient.Send(mailMessage);
+                smtpClient.Credentials = new NetworkCredential(
+                    senderEmail,
+                    password
+                );
+
+                await smtpClient.SendMailAsync(mailMessage);
+
                 return true;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                Console.WriteLine(ex.ToString());
+                Console.WriteLine(ex.Message);
                 return false;
             }
         }
-
-
     }
 }
